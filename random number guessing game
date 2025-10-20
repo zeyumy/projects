@@ -1,30 +1,64 @@
-🎯 C++ Projects Collection
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
 
-This repository contains a collection of small to medium-sized C++ projects I’ve built while learning and exploring different programming concepts. Each project focuses on a specific topic or problem-solving approach, from beginner-friendly exercises to more advanced applications.
+int main() {
+    srand(time(0));  // Seed random generator
 
-🧩 Current Project: Random Number Guessing Game
-📖 Overview
+    int choice;
+    int chances;
 
-The Random Number Guessing Game is a simple console-based program where the computer randomly selects a number within a given range, and the player tries to guess it. After each guess, the program gives hints whether the correct number is higher or lower than the user’s guess.
+    cout << "=====================================\n";
+    cout << "Welcome To Zeyumy's Number Guessing Game!\n";
+    cout << "=====================================\n\n";
 
-🛠️ Features
+    cout << "I'm thinking a number between 1 and 100.\n\n";
 
-- Generates a random number within a predefined range (e.g., 1–100)
+    cout << "Please select the difficulty level:\n";
+    cout << "1. Easy (10 Chances)\n2. Medium (5 Chances)\n3. Hard (3 Chances)\n\n";
+    cout << "Enter your difficulty: ";
+    cin >> choice;
 
-- Provides feedback on each guess (too high / too low)
+    if (choice == 1) {
+        chances = 10;
+        cout << "You have chosen the Easy difficulty.\nLet's start the game!\n\n";
+    } else if (choice == 2) {
+        chances = 5;
+        cout << "You have chosen the Medium difficulty.\nLet's start the game!\n\n";
+    } else if (choice == 3) {
+        chances = 3;
+        cout << "You have chosen the Hard difficulty.\nLet's start the game!\n\n";
+    } else {
+        chances = 5;
+        cout << "Invalid answer. Defaulting to Medium difficulty.\nLet's start the game!\n\n";
+    }
 
-- Counts number of attempts
+    int number = rand() % 100 + 1; // Random number 1–100
+    int guess;
+    int attempts = 0;
 
-- Option to replay the game
+    while (chances > 0) {
+        cout << "Enter your guess: ";
+        cin >> guess;
+        attempts++;
 
-📚 Future Projects
+        if (guess == number) {
+            cout << "Congratulations, you have guessed the correct number in "
+                 << attempts << " attempt(s)." << endl;
+            break; // Exit loop when guessed correctly
+        } else if (guess < number) {
+            cout << "Incorrect! The number is greater than " << guess << ".\n";
+        } else {
+            cout << "Incorrect! The number is less than " << guess << ".\n";
+        }
 
-- More C++ projects will be added soon! Some examples might include:
+        chances--;
 
-- Calculator Program
+        if (chances == 0) {
+            cout << "Game over! The correct number was " << number << "." << endl;
+        }
+    }
 
-- File Encryption Tool
-
-- Simple Text-Based Adventure Game
-
-- Student Record Management System
+    return 0;
+}
