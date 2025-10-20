@@ -1,0 +1,30 @@
+🎯 C++ Projects Collection
+
+This repository contains a collection of small to medium-sized C++ projects I’ve built while learning and exploring different programming concepts. Each project focuses on a specific topic or problem-solving approach, from beginner-friendly exercises to more advanced applications.
+
+🧩 Current Project: Random Number Guessing Game
+📖 Overview
+
+The Random Number Guessing Game is a simple console-based program where the computer randomly selects a number within a given range, and the player tries to guess it. After each guess, the program gives hints whether the correct number is higher or lower than the user’s guess.
+
+🛠️ Features
+
+- Generates a random number within a predefined range (e.g., 1–100)
+
+- Provides feedback on each guess (too high / too low)
+
+- Counts number of attempts
+
+- Option to replay the game
+
+📚 Future Projects
+
+- More C++ projects will be added soon! Some examples might include:
+
+- Calculator Program
+
+- File Encryption Tool
+
+- Simple Text-Based Adventure Game
+
+- Student Record Management System
